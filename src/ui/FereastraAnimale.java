@@ -16,6 +16,8 @@ public class FereastraAnimale extends JFrame {
     public final JTextField campRasa = new JTextField();
     public final JCheckBox bifa = new JCheckBox("Pisica de interior / Pasare care zboara");
 
+    public final JCheckBox filtruSpecie = new JCheckBox("Filtreaza si dupa specie");
+
     public final JButton butonAdauga = new JButton("Adauga");
     public final JButton butonModifica = new JButton("Modifica numele");
     public final JButton butonSterge = new JButton("Sterge");
@@ -54,6 +56,7 @@ public class FereastraAnimale extends JFrame {
         butoane.add(butonModifica);
         butoane.add(butonSterge);
         butoane.add(butonCauta);
+        butoane.add(filtruSpecie);
         butoane.add(butonToate);
 
         JPanel panouAnimale = new JPanel(new BorderLayout());
@@ -67,7 +70,7 @@ public class FereastraAnimale extends JFrame {
         taburi.addTab("Medicamente", panouMedicamente);
         add(taburi);
 
-        setSize(750, 550);
+        setSize(900, 550);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
     }

@@ -19,8 +19,7 @@ public class ControllerAnimale {
         view.butonAdauga.addActionListener(e -> executa(this::adauga));
         view.butonModifica.addActionListener(e -> executa(this::modifica));
         view.butonSterge.addActionListener(e -> executa(this::sterge));
-        view.butonCauta.addActionListener(e ->
-                afiseaza(clinica.cautaAnimal(view.campNume.getText().trim())));
+        view.butonCauta.addActionListener(e -> cauta());
         view.butonToate.addActionListener(e -> afiseaza(clinica.getAnimale()));
     }
 
@@ -62,6 +61,16 @@ public class ControllerAnimale {
         }
         clinica.adaugaAnimal(animal);
         afiseaza(clinica.getAnimale());
+    }
+
+    private void cauta() {
+        String nume = view.campNume.getText().trim();
+        if (view.filtruSpecie.isSelected()) {
+            String specie = (String) view.comboSpecie.getSelectedItem();
+            afiseaza(clinica.cautaAnimal(nume, specie));
+        } else {
+            afiseaza(clinica.cautaAnimal(nume));
+        }
     }
 
     private void modifica() {
