@@ -31,6 +31,9 @@ public class FereastraAnimale extends JFrame {
             };
     public final JTable tabel = new JTable(modelTabel);
 
+    public final PanouProgramari panouProgramari = new PanouProgramari();
+    public final JTabbedPane taburi = new JTabbedPane();
+
     public FereastraAnimale() {
         super("Clinica veterinara");
 
@@ -51,9 +54,14 @@ public class FereastraAnimale extends JFrame {
         butoane.add(butonCauta);
         butoane.add(butonToate);
 
-        add(formular, BorderLayout.NORTH);
-        add(new JScrollPane(tabel), BorderLayout.CENTER);
-        add(butoane, BorderLayout.SOUTH);
+        JPanel panouAnimale = new JPanel(new BorderLayout());
+        panouAnimale.add(formular, BorderLayout.NORTH);
+        panouAnimale.add(new JScrollPane(tabel), BorderLayout.CENTER);
+        panouAnimale.add(butoane, BorderLayout.SOUTH);
+
+        taburi.addTab("Animale", panouAnimale);
+        taburi.addTab("Programari", panouProgramari);
+        add(taburi);
 
         setSize(750, 550);
         setLocationRelativeTo(null);
