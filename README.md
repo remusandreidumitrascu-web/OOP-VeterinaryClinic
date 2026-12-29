@@ -1,9 +1,9 @@
 # Clinica veterinara
 
-Aplicatie Java in consola pentru gestiunea unei clinici veterinare.
+Aplicatie Java cu interfata Swing (MVC) pentru gestiunea unei clinici veterinare.
 
 ## Autor
-Dumitrascu Andrei
+Dumitrașcu Andrei
 
 ## Functionalitati
 - gestionare si cautare animale
@@ -12,13 +12,18 @@ Dumitrascu Andrei
 - emitere facturi
 - gestionare stoc medicamente
 
+## Structura
+- `model` - entitatile aplicatiei
+- `service` - regulile clinicii
+- `exceptii` - exceptii personalizate
+- `ui` - ferestrele (view) si meniul de consola
+- `controller` - tratarea actiunilor din interfata
+
 ## Cerinte
 JDK 11 sau mai nou
 
 ## Compilare si rulare
-Din folderul proiectului:
-
 ```
-javac -d out src/Main.java src/model/*.java src/service/*.java src/exceptii/*.java src/ui/*.java
+javac -d out src/Main.java src/model/*.java src/service/*.java src/exceptii/*.java src/ui/*.java src/controller/*.java
 java -cp out Main
 ```
