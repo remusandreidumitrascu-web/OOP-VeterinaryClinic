@@ -1,4 +1,6 @@
 import controller.ControllerAnimale;
+import controller.ControllerFacturare;
+import controller.ControllerMedicamente;
 import controller.ControllerProgramari;
 import service.Clinica;
 import ui.FereastraAnimale;
@@ -13,7 +15,13 @@ public class Main {
             new ControllerAnimale(clinica, view);
             ControllerProgramari programari =
                     new ControllerProgramari(clinica, view.panouProgramari);
-            view.taburi.addChangeListener(e -> programari.actualizeaza());
+            ControllerFacturare facturare =
+                    new ControllerFacturare(clinica, view.panouFacturare);
+            view.taburi.addChangeListener(e -> {
+                programari.actualizeaza();
+                facturare.actualizeaza();
+            });
+            new ControllerMedicamente(clinica, view.panouMedicamente);
             view.setVisible(true);
         });
     }

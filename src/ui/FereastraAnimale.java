@@ -32,6 +32,8 @@ public class FereastraAnimale extends JFrame {
     public final JTable tabel = new JTable(modelTabel);
 
     public final PanouProgramari panouProgramari = new PanouProgramari();
+    public final PanouFacturare panouFacturare = new PanouFacturare();
+    public final PanouMedicamente panouMedicamente = new PanouMedicamente();
     public final JTabbedPane taburi = new JTabbedPane();
 
     public FereastraAnimale() {
@@ -61,6 +63,8 @@ public class FereastraAnimale extends JFrame {
 
         taburi.addTab("Animale", panouAnimale);
         taburi.addTab("Programari", panouProgramari);
+        taburi.addTab("Facturare", panouFacturare);
+        taburi.addTab("Medicamente", panouMedicamente);
         add(taburi);
 
         setSize(750, 550);
